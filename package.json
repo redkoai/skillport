@@ -1,0 +1,27 @@
+{
+  "name": "skillport",
+  "version": "0.1.0",
+  "description": "Compile one portable agent skill manifest into practical starter files for multiple coding agents.",
+  "type": "module",
+  "bin": {
+    "skillport": "./bin/skillport.js"
+  },
+  "scripts": {
+    "demo": "node ./bin/skillport.js build --manifest examples/skill/skillport.json --out dist/demo",
+    "test": "node --test test/*.test.js",
+    "check": "node --check src/*.js && node --check bin/skillport.js"
+  },
+  "keywords": [
+    "agent-skills",
+    "codex",
+    "claude-code",
+    "cursor",
+    "gemini",
+    "github-copilot"
+  ],
+  "author": "redkoai",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}

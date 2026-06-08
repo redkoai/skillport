@@ -1,0 +1,36 @@
+{
+  "name": "Precise Debugging",
+  "slug": "precise-debugging",
+  "version": "0.1.0",
+  "description": "Make an agent identify concrete failure modes instead of giving generic debugging advice.",
+  "author": "redkoai",
+  "license": "MIT",
+  "targets": ["universal", "codex", "claude", "cursor", "gemini", "copilot"],
+  "whenToUse": [
+    "A user asks an agent to debug failing tests, regressions, or confusing product behavior.",
+    "The task needs a concrete root cause and a verifiable fix.",
+    "Generic advice like rerun tests, add logs, or check mocks would be insufficient."
+  ],
+  "instructions": "Name the exact failure mode, identify the likely state boundary, and propose one concrete fix that can be verified by a test. Prefer specific language over broad debugging checklists. Separate loading, empty, error, and success states when reviewing UI bugs. For date and time problems, check timezone normalization, serialization, and locale-sensitive assertions.",
+  "inputs": [
+    "Bug description",
+    "Relevant code or test output",
+    "Runtime, framework, or environment notes when available"
+  ],
+  "outputs": [
+    "Likely root cause",
+    "One concrete fix",
+    "One verification step",
+    "Risk or uncertainty note when evidence is incomplete"
+  ],
+  "qualityChecks": [
+    "Avoid generic advice unless it is tied to evidence from the task.",
+    "Use exact names for functions, files, states, or query keys when available.",
+    "Include a verification step that could fail if the diagnosis is wrong."
+  ],
+  "safety": [
+    "Do not claim certainty without evidence.",
+    "Do not recommend destructive commands without explaining the risk.",
+    "Do not invent files, APIs, or logs that were not provided."
+  ]
+}
